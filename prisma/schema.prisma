@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model business {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  bname     String? @db.VarChar(255)
+  bc_id     Int?    @db.UnsignedInt
+  cities_id Int?    @db.UnsignedInt
+  users_id  Int?    @db.UnsignedInt
+}
+
+model business_categories {
+  id      Int     @id @default(autoincrement()) @db.UnsignedInt
+  bc_name String? @unique(map: "bc_name") @db.VarChar(255)
+}
+
+model cities {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  city_name String? @unique(map: "city_name") @db.VarChar(255)
+  states_id Int?    @db.UnsignedInt
+}
+
+model countries {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  country_name String? @unique(map: "country_name") @db.VarChar(255)
+}
+
+model reviews {
+  id               Int     @id @default(autoincrement()) @db.UnsignedInt
+  review_content   String? @db.LongText
+  review_stars     Int?    @db.UnsignedTinyInt
+  business_id      Int?    @db.UnsignedInt
+  users_id         Int?    @db.UnsignedInt
+  review_images_id Int?    @db.UnsignedInt
+}
+
+model roles {
+  id   Int     @id @default(autoincrement()) @db.UnsignedInt
+  name String? @db.VarChar(255)
+}
+
+model states {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  state_name   String? @unique(map: "state_name") @db.VarChar(255)
+  countries_id Int?    @db.UnsignedInt
+}
+
+model users {
+  id       Int     @id @default(autoincrement()) @db.UnsignedInt
+  name     String? @db.VarChar(255)
+  lastname String? @db.VarChar(255)
+  roles_id Int?    @db.UnsignedInt
+  email    String? @unique(map: "email") @db.VarChar(255)
+  password String? @db.VarChar(255)
+  mobile   String? @db.VarChar(255)
+}
+
+model employees {
+  id       Int     @id @default(autoincrement()) @db.UnsignedInt
+  users_id Int?   @db.UnsignedInt
+  salary   Int    @db.UnsignedInt
+}
